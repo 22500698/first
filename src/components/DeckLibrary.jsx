@@ -1,34 +1,51 @@
-import React, { useState, useMemo } from 'react';
-import { computeMastery } from '../utils/spacedRepetition';
+import React, { useState, useMemo } from "react";
+import { computeMastery } from "../utils/spacedRepetition";
 
-const DeckLibrary = ({ decks, onSelectDeck, onCreateDeck, onDeleteDeck, cardStates }) => {
-  const [activeCategory, setActiveCategory] = useState('All');
-
+const DeckLibrary = ({
+  decks,
+  onSelectDeck,
+  onCreateDeck,
+  onDeleteDeck,
+  cardStates,
+}) => {
+  const [activeCategory, setActiveCategory] = useState("All");
+  const [keyword, setKeyword] = useState("");
   const categories = useMemo(() => {
-    const cats = new Set(decks.map((d) => d.category || 'Uncategorized'));
-    return ['All', ...Array.from(cats)];
+    const cats = new Set(decks.map((d) => d.category || "Uncategorized"));
+    return ["All", ...Array.from(cats)];
   }, [decks]);
 
   const filteredDecks = useMemo(() => {
-    if (activeCategory === 'All') return decks;
-    return decks.filter((d) => (d.category || 'Uncategorized') === activeCategory);
-  }, [decks, activeCategory]);
+    const q = keyword.trim().toLowerCase();
+    return decks.filter(
+      (d) =>
+        (activeCategory === "All" ||
+          (d.category || "Uncategorized") === activeCategory) &&
+        d.name.toLowerCase().includes(q),
+    );
+  }, [decks, activeCategory, keyword]);
 
   return (
     <div>
       <div className="library-header">
-        <div className="library-header__eyebrow">An index of decks, ready to study</div>
+        <div className="library-header__eyebrow">
+          An index of decks, ready to study
+        </div>
         <h2 className="library-header__title">
           Choose a subject, <em>flip some cards,</em> and commit it to memory.
         </h2>
       </div>
 
       <div className="library-actions">
-        <div className="category-filter" role="tablist" aria-label="Filter by category">
+        <div
+          className="category-filter"
+          role="tablist"
+          aria-label="Filter by category"
+        >
           {categories.map((cat) => (
             <button
               key={cat}
-              className={`filter-chip ${activeCategory === cat ? 'active' : ''}`}
+              className={`filter-chip ${activeCategory === cat ? "active" : ""}`}
               onClick={() => setActiveCategory(cat)}
               role="tab"
               aria-selected={activeCategory === cat}
@@ -37,6 +54,15 @@ const DeckLibrary = ({ decks, onSelectDeck, onCreateDeck, onDeleteDeck, cardStat
             </button>
           ))}
         </div>
+        <input
+          type="search"
+          className="field__input"
+          placeholder="Search decks by name"
+          value={keyword}
+          onChange={(e) => setKeyword(e.target.value)}
+          aria-label="Search decks"
+          style={{ maxWidth: "260px", marginLeft: "auto" }}
+        />
       </div>
 
       <div className="deck-grid">
@@ -54,14 +80,16 @@ const DeckLibrary = ({ decks, onSelectDeck, onCreateDeck, onDeleteDeck, cardStat
 
         {filteredDecks.map((deck) => {
           const states = cardStates[deck.id] || [];
-          const mastery = computeMastery(states.length ? states : deck.cards.map(() => ({ repetitions: 0 })));
+          const mastery = computeMastery(
+            states.length ? states : deck.cards.map(() => ({ repetitions: 0 })),
+          );
 
           return (
             <button
               key={deck.id}
               className="deck-card"
               onClick={() => onSelectDeck(deck)}
-              style={{ '--deck-color': deck.color }}
+              style={{ "--deck-color": deck.color }}
               aria-label={`Study ${deck.name}`}
             >
               {deck.isCustom && (
@@ -71,15 +99,19 @@ const DeckLibrary = ({ decks, onSelectDeck, onCreateDeck, onDeleteDeck, cardStat
                   tabIndex={0}
                   onClick={(e) => {
                     e.stopPropagation();
-                    if (confirm(`Delete "${deck.name}"? This can't be undone.`)) {
+                    if (
+                      confirm(`Delete "${deck.name}"? This can't be undone.`)
+                    ) {
                       onDeleteDeck(deck.id);
                     }
                   }}
                   onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
+                    if (e.key === "Enter" || e.key === " ") {
                       e.stopPropagation();
                       e.preventDefault();
-                      if (confirm(`Delete "${deck.name}"? This can't be undone.`)) {
+                      if (
+                        confirm(`Delete "${deck.name}"? This can't be undone.`)
+                      ) {
                         onDeleteDeck(deck.id);
                       }
                     }
@@ -90,9 +122,11 @@ const DeckLibrary = ({ decks, onSelectDeck, onCreateDeck, onDeleteDeck, cardStat
                 </span>
               )}
               <span className="deck-card__icon" aria-hidden="true">
-                {deck.icon || '📇'}
+                {deck.icon || "📇"}
               </span>
-              <div className="deck-card__category">{deck.category || 'Custom'}</div>
+              <div className="deck-card__category">
+                {deck.category || "Custom"}
+              </div>
               <div className="deck-card__title">{deck.name}</div>
               <div className="deck-card__desc">{deck.description}</div>
               <div className="deck-card__footer">
@@ -110,6 +144,11 @@ const DeckLibrary = ({ decks, onSelectDeck, onCreateDeck, onDeleteDeck, cardStat
             </button>
           );
         })}
+        {filteredDecks.length === 0 && (
+          <p style={{ gridColumn: "1 / -1", opacity: 0.6 }}>
+            No decks match "{keyword}".
+          </p>
+        )}
       </div>
     </div>
   );
