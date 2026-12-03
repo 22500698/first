@@ -1,0 +1,20 @@
+[
+  {
+    "id": "622a1c377cc59eab6f95055f",
+    "category": "science",
+    "difficulty": "easy",
+    "question": { "text": "What is dialectology the study of?" },
+    "correctAnswer": "Dialects",
+    "incorrectAnswers": ["X-Rays", "Drugs", "Clouds"],
+    "tags": [
+      "category:science",
+      "category:society-and-culture",
+      "topic:ologies-and-phobias",
+      "topic:language",
+      "topic:languages-of-the-world"
+    ],
+    "type": "text_choice",
+    "regions": [],
+    "isNiche": false
+  }
+]

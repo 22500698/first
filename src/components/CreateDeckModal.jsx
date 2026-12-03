@@ -1,10 +1,23 @@
-import React, { useState } from 'react';
+import React, { useState } from "react";
 
 const EXAMPLE_INPUT = `What is the capital of France? | Paris
 Largest planet in our solar system | Jupiter
 Author of "1984" | George Orwell`;
 
-const ICONS = ['📇', '📚', '🎯', '🧠', '⭐', '🔥', '💡', '🎨', '🎵', '🏛️', '🌱', '✨'];
+const ICONS = [
+  "📇",
+  "📚",
+  "🎯",
+  "🧠",
+  "⭐",
+  "🔥",
+  "💡",
+  "🎨",
+  "🎵",
+  "🏛️",
+  "🌱",
+  "✨",
+];
 
 const CreateDeckModal = ({ onClose, onSave, editingDeck }) => {
   const [name, setName] = useState(editingDeck?.name || '');
@@ -15,50 +28,53 @@ const CreateDeckModal = ({ onClose, onSave, editingDeck }) => {
   const [icon, setIcon] = useState(editingDeck?.icon || '📇');
   const [error, setError] = useState('');
 
-  const [mode, setMode] = useState('manual');
-  const [category, setCategory] = useState('science');
-  const [difficulty, setDifficulty] = useState('easy');
+  const [mode, setMode] = useState("manual");
+  const [category, setCategory] = useState("science");
+  const [difficulty, setDifficulty] = useState("easy");
   const [limit, setLimit] = useState(10);
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError('');
+    setError("");
 
     if (!name.trim()) {
-      setError('Please give your deck a name.');
+      setError("Please give your deck a name.");
       return;
     }
 
     // Parse the cards — one per line, "front | back"
-    const lines = rawCards.split('\n').map((l) => l.trim()).filter(Boolean);
+    const lines = rawCards
+      .split("\n")
+      .map((l) => l.trim())
+      .filter(Boolean);
     let cards = [];
 
-    if (mode === 'online') {
+    if (mode === "online") {
       try {
         setLoading(true);
         cards = await fetchCards();
       } catch (err) {
-        setError('Failed to fetch questions.');
+        setError("Failed to fetch questions.");
         return;
       } finally {
         setLoading(false);
       }
     } else {
-      const lines = rawCards.split('\n')
+      const lines = rawCards
+        .split("\n")
         .map((l) => l.trim())
         .filter(Boolean);
 
       for (const line of lines) {
-        const parts = line.split('|').map((p) => p.trim());
+        const parts = line.split("|").map((p) => p.trim());
         if (parts.length < 2 || !parts[0] || !parts[1]) continue;
         cards.push({
           front: parts[0],
-          back: parts.slice(1).join(' | ')
+          back: parts.slice(1).join(" | "),
         });
       }
     }
-
 
     if (cards.length === 0) {
       setError('Please add at least one card in the format "front | back".');
@@ -73,26 +89,27 @@ const CreateDeckModal = ({ onClose, onSave, editingDeck }) => {
       ...editingDeck,
       name: name.trim(),
       description: description.trim() || `${cards.length} custom cards`,
+      category: "Custom",
       icon,
+      color: "#7a5c3f",
       cards,
     });
   };
 
   const fetchCards = async () => {
-    const url =
-      `https://the-trivia-api.com/v2/questions?limit=${limit}&categories=${category}&difficulties=${difficulty}`;
+    const url = `https://the-trivia-api.com/v2/questions?limit=${limit}&categories=${category}&difficulties=${difficulty}`;
 
     const response = await fetch(url);
 
     if (!response.ok) {
-      throw new Error('Failed to fetch questions');
+      throw new Error("Failed to fetch questions");
     }
 
     const data = await response.json();
 
     return data.map((q) => ({
       front: q.question.text,
-      back: q.correctAnswer
+      back: q.correctAnswer,
     }));
   };
 
@@ -135,7 +152,9 @@ const CreateDeckModal = ({ onClose, onSave, editingDeck }) => {
             )}
 
             <div className="field">
-              <label className="field__label" htmlFor="deck-name">Deck name</label>
+              <label className="field__label" htmlFor="deck-name">
+                Deck name
+              </label>
               <input
                 id="deck-name"
                 className="field__input"
@@ -149,7 +168,9 @@ const CreateDeckModal = ({ onClose, onSave, editingDeck }) => {
             </div>
 
             <div className="field">
-              <label className="field__label" htmlFor="deck-desc">Description (optional)</label>
+              <label className="field__label" htmlFor="deck-desc">
+                Description (optional)
+              </label>
               <input
                 id="deck-desc"
                 className="field__input"
@@ -163,7 +184,9 @@ const CreateDeckModal = ({ onClose, onSave, editingDeck }) => {
 
             <div className="field">
               <label className="field__label">Choose an icon</label>
-              <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}>
+              <div
+                style={{ display: "flex", gap: "0.35rem", flexWrap: "wrap" }}
+              >
                 {ICONS.map((i) => (
                   <button
                     key={i}
@@ -172,11 +195,12 @@ const CreateDeckModal = ({ onClose, onSave, editingDeck }) => {
                     style={{
                       width: 40,
                       height: 40,
-                      fontSize: '1.2rem',
-                      border: `1.5px solid ${icon === i ? 'var(--ink)' : 'var(--border-strong)'}`,
+                      fontSize: "1.2rem",
+                      border: `1.5px solid ${icon === i ? "var(--ink)" : "var(--border-strong)"}`,
                       borderRadius: 4,
-                      background: icon === i ? 'var(--card-front)' : 'transparent',
-                      transition: 'all 0.15s ease',
+                      background:
+                        icon === i ? "var(--card-front)" : "transparent",
+                      transition: "all 0.15s ease",
                     }}
                     aria-label={`Icon ${i}`}
                     aria-pressed={icon === i}
@@ -187,7 +211,7 @@ const CreateDeckModal = ({ onClose, onSave, editingDeck }) => {
               </div>
             </div>
 
-            {mode === 'manual' ? (
+            {mode === "manual" ? (
               <div className="field">
                 <label className="field__label" htmlFor="deck-cards">
                   Cards — one per line, in format: <code>front | back</code>
@@ -203,7 +227,8 @@ const CreateDeckModal = ({ onClose, onSave, editingDeck }) => {
                 />
 
                 <div className="field__help">
-                  Use the pipe character (<code>|</code>) to separate the question from the answer.
+                  Use the pipe character (<code>|</code>) to separate the
+                  question from the answer.
                 </div>
               </div>
             ) : (
@@ -250,18 +275,24 @@ const CreateDeckModal = ({ onClose, onSave, editingDeck }) => {
             )}
 
             {error && (
-              <div style={{
-                color: 'var(--rust-deep)',
-                fontFamily: 'var(--font-serif)',
-                fontStyle: 'italic',
-                marginBottom: '1rem',
-              }}>
+              <div
+                style={{
+                  color: "var(--rust-deep)",
+                  fontFamily: "var(--font-serif)",
+                  fontStyle: "italic",
+                  marginBottom: "1rem",
+                }}
+              >
                 {error}
               </div>
             )}
 
             <div className="modal__actions">
-              <button type="button" className="btn btn--secondary" onClick={onClose}>
+              <button
+                type="button"
+                className="btn btn--secondary"
+                onClick={onClose}
+              >
                 Cancel
               </button>
               <button
