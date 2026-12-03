@@ -6,11 +6,13 @@ Author of "1984" | George Orwell`;
 
 const ICONS = ['📇', '📚', '🎯', '🧠', '⭐', '🔥', '💡', '🎨', '🎵', '🏛️', '🌱', '✨'];
 
-const CreateDeckModal = ({ onClose, onCreate }) => {
-  const [name, setName] = useState('');
-  const [description, setDescription] = useState('');
-  const [rawCards, setRawCards] = useState('');
-  const [icon, setIcon] = useState('📇');
+const CreateDeckModal = ({ onClose, onSave, editingDeck }) => {
+  const [name, setName] = useState(editingDeck?.name || '');
+  const [description, setDescription] = useState(editingDeck?.description || '');
+  const [rawCards, setRawCards] = useState(editingDeck?.cards
+                                          .map((c) => `${c.front} | ${c.back}`)
+                                          .join('\n') || '');
+  const [icon, setIcon] = useState(editingDeck?.icon || '📇');
   const [error, setError] = useState('');
 
   const [mode, setMode] = useState('manual');
@@ -63,15 +65,16 @@ const CreateDeckModal = ({ onClose, onCreate }) => {
       return;
     }
 
-    onCreate({
+    onSave({
       id: `custom-${Date.now()}`,
+      category: 'Custom',
+      color: '#7a5c3f',
+      isCustom: true,
+      ...editingDeck,
       name: name.trim(),
       description: description.trim() || `${cards.length} custom cards`,
-      category: 'Custom',
       icon,
-      color: '#7a5c3f',
       cards,
-      isCustom: true,
     });
   };
 
@@ -103,29 +106,33 @@ const CreateDeckModal = ({ onClose, onCreate }) => {
         aria-labelledby="modal-title"
       >
         <div className="modal__header">
-          <h3 className="modal__title" id="modal-title">Create a new deck</h3>
+          <h3 className="modal__title" id="modal-title">
+            {editingDeck ? 'Edit deck' : 'Create a new deck'}
+          </h3>
           <button className="modal__close" onClick={onClose} aria-label="Close">×</button>
         </div>
 
         <div className="modal__body">
           <form onSubmit={handleSubmit}>
-            <div className="field" style={{ display: 'flex', gap: '0.5rem' }}>
-              <button
-                type="button"
-                className={`btn ${mode === 'manual' ? 'btn--primary' : 'btn--secondary'}`}
-                onClick={() => setMode('manual')}
-              >
-                Manual
-              </button>
+            {!editingDeck && (
+              <div className="field" style={{ display: 'flex', gap: '0.5rem' }}>
+                <button
+                  type="button"
+                  className={`btn ${mode === 'manual' ? 'btn--primary' : 'btn--secondary'}`}
+                  onClick={() => setMode('manual')}
+                >
+                  Manual
+                </button>
 
-              <button
-                type="button"
-                className={`btn ${mode === 'online' ? 'btn--primary' : 'btn--secondary'}`}
-                onClick={() => setMode('online')}
-              >
-                Random
-              </button>
-            </div>
+                <button
+                  type="button"
+                  className={`btn ${mode === 'online' ? 'btn--primary' : 'btn--secondary'}`}
+                  onClick={() => setMode('online')}
+                >
+                  Random
+                </button>
+              </div>
+            )}
 
             <div className="field">
               <label className="field__label" htmlFor="deck-name">Deck name</label>
@@ -262,7 +269,7 @@ const CreateDeckModal = ({ onClose, onCreate }) => {
                 className="btn btn--primary"
                 disabled={loading}
               >
-                {loading ? 'Loading...' : 'Create deck'}
+                {loading ? 'Loading...' : editingDeck ? 'Save changes' : 'Create deck'}
               </button>
             </div>
           </form>

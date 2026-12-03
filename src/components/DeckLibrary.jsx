@@ -6,6 +6,7 @@ const DeckLibrary = ({
   onSelectDeck,
   onCreateDeck,
   onDeleteDeck,
+  onEditDeck,
   cardStates,
 }) => {
   const [activeCategory, setActiveCategory] = useState("All");
@@ -92,6 +93,28 @@ const DeckLibrary = ({
               style={{ "--deck-color": deck.color }}
               aria-label={`Study ${deck.name}`}
             >
+              {deck.isCustom && (
+                <span
+                  className="deck-card__edit"
+                  role="button"
+                  tabIndex={0}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onEditDeck(deck);
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.stopPropagation();
+                      e.preventDefault();
+                      onEditDeck(deck);
+                    }
+                  }}
+                  aria-label={`Edit ${deck.name}`}
+                >
+                  ✎
+                </span>
+              )}
+
               {deck.isCustom && (
                 <span
                   className="deck-card__delete"

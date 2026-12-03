@@ -10,6 +10,7 @@ const App = () => {
   const [cardStates, setCardStates] = useLocalStorage('flashcard:card-states', {});
   const [activeDeckId, setActiveDeckId] = useState(null);
   const [showCreateModal, setShowCreateModal] = useState(false);
+  const [editingDeck, setEditingDeck] = useState(null);
 
   // All decks — predefined plus user-created
   const allDecks = useMemo(() => {
@@ -38,6 +39,30 @@ const App = () => {
   const handleCreateDeck = (newDeck) => {
     setCustomDecks([...customDecks, newDeck]);
     setShowCreateModal(false);
+  };
+
+  const handleEditDeck = (updatedDeck) => {
+    const cardsChanged =
+      JSON.stringify(editingDeck.cards) !==
+      JSON.stringify(updatedDeck.cards);
+
+    if (cardsChanged && cardStates[updatedDeck.id]?.length) {
+      if (!confirm("Editing cards will reset this deck's study progress. Continue?")) {
+        return;
+      }
+
+      const newStates = { ...cardStates };
+      delete newStates[updatedDeck.id];
+      setCardStates(newStates);
+    }
+
+    setCustomDecks(
+      customDecks.map((d) =>
+        d.id === updatedDeck.id ? updatedDeck : d
+      )
+    );
+
+    setEditingDeck(null);
   };
 
   const handleDeleteDeck = (deckId) => {
@@ -72,6 +97,7 @@ const App = () => {
             onSelectDeck={handleSelectDeck}
             onCreateDeck={() => setShowCreateModal(true)}
             onDeleteDeck={handleDeleteDeck}
+            onEditDeck={setEditingDeck}
           />
 
           <div className="ornament">· · · ✦ · · ·</div>
@@ -98,10 +124,14 @@ const App = () => {
         />
       )}
 
-      {showCreateModal && (
+      {(showCreateModal || editingDeck) && (
         <CreateDeckModal
-          onClose={() => setShowCreateModal(false)}
-          onCreate={handleCreateDeck}
+          editingDeck={editingDeck}
+          onClose={() => {
+            setShowCreateModal(false);
+            setEditingDeck(null);
+          }}
+          onSave={editingDeck ? handleEditDeck : handleCreateDeck}
         />
       )}
     </div>
