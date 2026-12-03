@@ -444,7 +444,8 @@ button {
   font-weight: 300;
 }
 
-.deck-card__delete {
+.deck-card__delete,
+.deck-card__edit {
   position: absolute;
   top: 0.75rem;
   right: 0.75rem;
@@ -468,6 +469,20 @@ button {
 
 .deck-card__delete:hover {
   background: var(--rust);
+  color: white;
+}
+
+.deck-card__edit {
+  right: 2.5rem;
+}
+
+.deck-card:hover .deck-card__edit,
+.deck-card__edit:focus-visible {
+  opacity: 1;
+}
+
+.deck-card__edit:hover {
+  background: var(--ink);
   color: white;
 }
 
