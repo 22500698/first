@@ -1,13 +1,19 @@
-import React, { useState, useMemo } from 'react';
-import DeckLibrary from './components/DeckLibrary';
-import StudySession from './components/StudySession';
-import CreateDeckModal from './components/CreateDeckModal';
-import { PREDEFINED_DECKS } from './data/predefinedDecks';
-import { useLocalStorage } from './hooks/useLocalStorage';
+import React, { useState, useMemo } from "react";
+import DeckLibrary from "./components/DeckLibrary";
+import StudySession from "./components/StudySession";
+import CreateDeckModal from "./components/CreateDeckModal";
+import { PREDEFINED_DECKS } from "./data/predefinedDecks";
+import { useLocalStorage } from "./hooks/useLocalStorage";
 
 const App = () => {
-  const [customDecks, setCustomDecks] = useLocalStorage('flashcard:custom-decks', []);
-  const [cardStates, setCardStates] = useLocalStorage('flashcard:card-states', {});
+  const [customDecks, setCustomDecks] = useLocalStorage(
+    "flashcard:custom-decks",
+    [],
+  );
+  const [cardStates, setCardStates] = useLocalStorage(
+    "flashcard:card-states",
+    {},
+  );
   const [activeDeckId, setActiveDeckId] = useState(null);
   const [showCreateModal, setShowCreateModal] = useState(false);
 
@@ -20,11 +26,11 @@ const App = () => {
     return allDecks.find((d) => d.id === activeDeckId);
   }, [allDecks, activeDeckId]);
 
-  const today = new Date().toLocaleDateString('en-US', {
-    weekday: 'long',
-    month: 'long',
-    day: 'numeric',
-    year: 'numeric',
+  const today = new Date().toLocaleDateString("en-US", {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+    year: "numeric",
   });
 
   const handleSelectDeck = (deck) => {
@@ -72,19 +78,24 @@ const App = () => {
             onSelectDeck={handleSelectDeck}
             onCreateDeck={() => setShowCreateModal(true)}
             onDeleteDeck={handleDeleteDeck}
+            onAddDeck={handleCreateDeck}
           />
 
           <div className="ornament">· · · ✦ · · ·</div>
 
-          <footer style={{
-            textAlign: 'center',
-            color: 'var(--ink-faint)',
-            fontFamily: 'var(--font-serif)',
-            fontStyle: 'italic',
-            fontSize: '0.95rem',
-            marginTop: '1rem',
-          }}>
-            Built with spaced repetition · Progress saves locally · {allDecks.length} decks, {allDecks.reduce((sum, d) => sum + d.cards.length, 0)} cards
+          <footer
+            style={{
+              textAlign: "center",
+              color: "var(--ink-faint)",
+              fontFamily: "var(--font-serif)",
+              fontStyle: "italic",
+              fontSize: "0.95rem",
+              marginTop: "1rem",
+            }}
+          >
+            Built with spaced repetition · Progress saves locally ·{" "}
+            {allDecks.length} decks,{" "}
+            {allDecks.reduce((sum, d) => sum + d.cards.length, 0)} cards
           </footer>
         </>
       )}

@@ -7,9 +7,73 @@ const DeckLibrary = ({
   onCreateDeck,
   onDeleteDeck,
   cardStates,
+  onAddDeck,
 }) => {
   const [activeCategory, setActiveCategory] = useState("All");
   const [keyword, setKeyword] = useState("");
+  const [error, setError] = useState("");
+
+  const handleJsonExport = (decks, filename = "decks.json") => {
+    const editDecks = decks.map((d) => d.cards).flat();
+
+    const deck = editDecks.map((d) => ({
+      question: {
+        text: d.front,
+      },
+      correctAnswer: d.back,
+    }));
+
+    const json = JSON.stringify(deck);
+    const blob = new Blob([json], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
+  const handleFileChange = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+
+    reader.onload = (event) => {
+      try {
+        const parsed = JSON.parse(event.target.result);
+
+        const cards = parsed.map((q) => ({
+          front: q.question.text,
+          back: q.correctAnswer,
+        }));
+
+        onAddDeck({
+          id: `custom-${Date.now()}`,
+          name: file.name.replace(/\.json$/i, ""),
+          description: `${cards.length} imported cards`,
+          category: "Custom",
+          icon: "📇",
+          color: "#7a5c3f",
+          cards,
+          isCustom: true,
+        });
+      } catch (err) {
+        console.error(err);
+        setError("올바른 JSON 파일이 아니에요.");
+      }
+    };
+
+    reader.onerror = () => setError("파일을 읽는 중 오류가 발생했어요.");
+    reader.readAsText(file);
+
+    e.target.value = "";
+  };
+
   const categories = useMemo(() => {
     const cats = new Set(decks.map((d) => d.category || "Uncategorized"));
     return ["All", ...Array.from(cats)];
@@ -28,12 +92,35 @@ const DeckLibrary = ({
   return (
     <div>
       <div className="library-header">
-        <div className="library-header__eyebrow">
+        <div className="library-header__eyebrow display-flex">
           An index of decks, ready to study
         </div>
-        <h2 className="library-header__title">
-          Choose a subject, <em>flip some cards,</em> and commit it to memory.
-        </h2>
+        <div className="display-flex">
+          <h2 className="library-header__title">
+            Choose a subject, <em>flip some cards,</em> and commit it to memory.
+          </h2>
+          <div style={{ display: "flex", gap: "0.5rem", alignItems: "center" }}>
+            <label className="btn " htmlFor="json-upload">
+              JSON 파일 업로드
+            </label>
+            <input
+              id="json-upload"
+              type="file"
+              accept=".json,application/json"
+              onChange={handleFileChange}
+              style={{ display: "none" }}
+            />
+            <button
+              className="btn"
+              onClick={() => handleJsonExport(decks, "decks.json")}
+            >
+              JSON 파일 다운로드
+            </button>
+            <a className="btn " href="/json.json" download="예시.json">
+              예시 JSON 받기
+            </a>
+          </div>
+        </div>
       </div>
 
       <div className="library-actions">
@@ -153,5 +240,4 @@ const DeckLibrary = ({
     </div>
   );
 };
-
 export default DeckLibrary;
