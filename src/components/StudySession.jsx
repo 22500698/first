@@ -1,6 +1,12 @@
-import React, { useState, useEffect, useCallback } from 'react';
-import Flashcard from './Flashcard';
-import { reviewCard, QUALITY, getDueCards, formatInterval, createInitialCardState } from '../utils/spacedRepetition';
+import React, { useState, useEffect, useCallback } from "react";
+import Flashcard from "./Flashcard";
+import {
+  reviewCard,
+  QUALITY,
+  getDueCards,
+  formatInterval,
+  createInitialCardState,
+} from "../utils/spacedRepetition";
 
 /**
  * The main study session view.
@@ -17,9 +23,10 @@ const StudySession = ({ deck, savedCardStates, onUpdateStates, onExit }) => {
 
   // Queue of cards due for this session
   const [queue, setQueue] = useState(() => {
-    const initial = savedCardStates && savedCardStates.length === deck.cards.length
-      ? savedCardStates
-      : deck.cards.map((c, i) => createInitialCardState(c, i));
+    const initial =
+      savedCardStates && savedCardStates.length === deck.cards.length
+        ? savedCardStates
+        : deck.cards.map((c, i) => createInitialCardState(c, i));
     const due = getDueCards(initial);
     return due.length ? due : [...initial].sort(() => Math.random() - 0.5);
   });
@@ -46,7 +53,9 @@ const StudySession = ({ deck, savedCardStates, onUpdateStates, onExit }) => {
 
       // Update the card in our cards array using SM-2
       const updated = reviewCard(currentCard, quality);
-      const newCards = cards.map((c) => (c.id === currentCard.id ? updated : c));
+      const newCards = cards.map((c) =>
+        c.id === currentCard.id ? updated : c,
+      );
       setCards(newCards);
       onUpdateStates(newCards);
 
@@ -65,7 +74,7 @@ const StudySession = ({ deck, savedCardStates, onUpdateStates, onExit }) => {
         // Put it 2-4 cards later (or at the end if queue is short)
         const offset = Math.min(
           nextQueue.length - currentIndex - 1,
-          Math.floor(Math.random() * 3) + 2
+          Math.floor(Math.random() * 3) + 2,
         );
         const newPos = currentIndex + 1 + offset;
         nextQueue.splice(newPos, 0, updated);
@@ -88,27 +97,28 @@ const StudySession = ({ deck, savedCardStates, onUpdateStates, onExit }) => {
         }
       }, 250);
     },
-    [currentCard, cards, queue, currentIndex, onUpdateStates]
+    [currentCard, cards, queue, currentIndex, onUpdateStates],
   );
 
   // Keyboard shortcuts
   useEffect(() => {
     const handler = (e) => {
       if (isComplete) return;
-      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")
+        return;
 
-      if (e.key === ' ') {
+      if (e.key === " ") {
         e.preventDefault();
         handleFlip();
       } else if (isFlipped) {
-        if (e.key === '1') handleGrade(QUALITY.WRONG);
-        else if (e.key === '2') handleGrade(QUALITY.HARD);
-        else if (e.key === '3') handleGrade(QUALITY.GOOD);
-        else if (e.key === '4') handleGrade(QUALITY.EASY);
+        if (e.key === "1") handleGrade(QUALITY.WRONG);
+        else if (e.key === "2") handleGrade(QUALITY.HARD);
+        else if (e.key === "3") handleGrade(QUALITY.GOOD);
+        else if (e.key === "4") handleGrade(QUALITY.EASY);
       }
     };
-    window.addEventListener('keydown', handler);
-    return () => window.removeEventListener('keydown', handler);
+    window.addEventListener("keydown", handler);
+    return () => window.removeEventListener("keydown", handler);
   }, [handleFlip, handleGrade, isFlipped, isComplete]);
 
   const handleRestart = () => {
@@ -137,9 +147,10 @@ const StudySession = ({ deck, savedCardStates, onUpdateStates, onExit }) => {
   // SUMMARY VIEW
   // ==========================================================
   if (isComplete) {
-    const accuracy = sessionStats.seen > 0
-      ? Math.round((sessionStats.correct / sessionStats.seen) * 100)
-      : 0;
+    const accuracy =
+      sessionStats.seen > 0
+        ? Math.round((sessionStats.correct / sessionStats.seen) * 100)
+        : 0;
 
     const upNext = cards
       .filter((c) => c.lastReviewed)
@@ -159,13 +170,19 @@ const StudySession = ({ deck, savedCardStates, onUpdateStates, onExit }) => {
 
           <div className="summary__stats">
             <div>
-              <div className="summary__stat-num" style={{ color: 'var(--forest-deep)' }}>
+              <div
+                className="summary__stat-num"
+                style={{ color: "var(--forest-deep)" }}
+              >
                 {sessionStats.correct}
               </div>
               <div className="summary__stat-label">Correct</div>
             </div>
             <div>
-              <div className="summary__stat-num" style={{ color: 'var(--rust-deep)' }}>
+              <div
+                className="summary__stat-num"
+                style={{ color: "var(--rust-deep)" }}
+              >
                 {sessionStats.wrong}
               </div>
               <div className="summary__stat-label">Missed</div>
@@ -177,13 +194,15 @@ const StudySession = ({ deck, savedCardStates, onUpdateStates, onExit }) => {
           </div>
 
           {upNext && (
-            <p style={{
-              fontFamily: 'var(--font-serif)',
-              fontStyle: 'italic',
-              color: 'var(--ink-soft)',
-              marginBottom: '1.5rem',
-              fontSize: '1rem',
-            }}>
+            <p
+              style={{
+                fontFamily: "var(--font-serif)",
+                fontStyle: "italic",
+                color: "var(--ink-soft)",
+                marginBottom: "1.5rem",
+                fontSize: "1rem",
+              }}
+            >
               Next review in {formatInterval(upNext.interval || 0)}.
             </p>
           )}
@@ -207,9 +226,8 @@ const StudySession = ({ deck, savedCardStates, onUpdateStates, onExit }) => {
   // ==========================================================
   // STUDY VIEW
   // ==========================================================
-  const progressPercent = sessionStats.total > 0
-    ? (sessionStats.seen / sessionStats.total) * 100
-    : 0;
+  const progressPercent =
+    sessionStats.total > 0 ? (sessionStats.seen / sessionStats.total) * 100 : 0;
 
   return (
     <div className="study">
@@ -235,7 +253,10 @@ const StudySession = ({ deck, savedCardStates, onUpdateStates, onExit }) => {
       </div>
 
       <div className="progress-bar" aria-label="Session progress">
-        <div className="progress-bar__fill" style={{ width: `${progressPercent}%` }} />
+        <div
+          className="progress-bar__fill"
+          style={{ width: `${progressPercent}%` }}
+        />
       </div>
 
       <div className="card-stage">
@@ -255,7 +276,11 @@ const StudySession = ({ deck, savedCardStates, onUpdateStates, onExit }) => {
             <span>or tap the card to flip</span>
           </div>
         ) : (
-          <div className="grade-controls" role="group" aria-label="Grade your answer">
+          <div
+            className="grade-controls"
+            role="group"
+            aria-label="Grade your answer"
+          >
             <button
               className="grade-btn grade-btn--wrong"
               onClick={() => handleGrade(QUALITY.WRONG)}
