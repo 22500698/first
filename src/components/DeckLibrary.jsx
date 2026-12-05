@@ -91,38 +91,39 @@ const DeckLibrary = ({
   }, [decks, activeCategory, keyword]);
 
   return (
-    <div>
+    <div className="theme-white">
       <div className="library-header">
-        <div className="library-header__eyebrow display-flex">
-          An index of decks, ready to study
-        </div>
-        <div className="display-flex">
+        <div>
           <h2 className="library-header__title">
             Choose a subject, <em>flip some cards,</em> and commit it to memory.
           </h2>
-          <div style={{ display: "flex", gap: "0.5rem", alignItems: "center" }}>
-            <label className="btn " htmlFor="json-upload">
-              JSON 파일 업로드
-            </label>
-            <input
-              id="json-upload"
-              type="file"
-              accept=".json,application/json"
-              onChange={handleFileChange}
-              style={{ display: "none" }}
-            />
-            <button
-              className="btn"
-              onClick={() => handleJsonExport(decks, "decks.json")}
-            >
-              JSON 파일 다운로드
-            </button>
-            <a className="btn " href="/json.json" download="예시.json">
-              예시 JSON 받기
-            </a>
-          </div>
+          <p className="library-header__sub">
+            An index of decks, ready to study
+          </p>
+        </div>
+        <div className="library-header__tools">
+          <a className="link" href="/json.json" download="예시.json">
+            예시 JSON 받기
+          </a>
+          <label className="btn btn--ghost" htmlFor="json-upload">
+            JSON 파일 업로드
+          </label>
+          <input
+            id="json-upload"
+            type="file"
+            accept=".json,application/json"
+            onChange={handleFileChange}
+            hidden
+          />
+          <button
+            className="btn btn--ghost"
+            onClick={() => handleJsonExport(decks, "decks.json")}
+          >
+            JSON 파일 다운로드
+          </button>
         </div>
       </div>
+      {error && <p className="library-error">{error}</p>}
 
       <div className="library-actions">
         <div
@@ -142,15 +143,29 @@ const DeckLibrary = ({
             </button>
           ))}
         </div>
-        <input
-          type="search"
-          className="field__input"
-          placeholder="Search decks by name"
-          value={keyword}
-          onChange={(e) => setKeyword(e.target.value)}
-          aria-label="Search decks"
-          style={{ maxWidth: "260px", marginLeft: "auto" }}
-        />
+        <div className="search">
+          <svg
+            className="search__icon"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <input
+            type="search"
+            className="field__input"
+            placeholder="Search decks by name"
+            value={keyword}
+            onChange={(e) => setKeyword(e.target.value)}
+            aria-label="Search decks"
+          />
+        </div>
       </div>
 
       <div className="deck-grid">
@@ -160,7 +175,7 @@ const DeckLibrary = ({
           onClick={onCreateDeck}
           aria-label="Create a custom deck"
         >
-          <div className="deck-card--create-content">
+          <div>
             <span className="deck-card--create-plus">+</span>
             Create a custom deck
           </div>
@@ -177,7 +192,6 @@ const DeckLibrary = ({
               key={deck.id}
               className="deck-card"
               onClick={() => onSelectDeck(deck)}
-              style={{ "--deck-color": deck.color }}
               aria-label={`Study ${deck.name}`}
             >
               {deck.isCustom && (
@@ -231,11 +245,13 @@ const DeckLibrary = ({
                   ×
                 </span>
               )}
-              <span className="deck-card__icon" aria-hidden="true">
-                {deck.icon || "📇"}
-              </span>
-              <div className="deck-card__category">
-                {deck.category || "Custom"}
+              <div className="deck-card__head">
+                <span className="deck-card__icon" aria-hidden="true">
+                  {deck.icon || "📇"}
+                </span>
+                <span className="deck-card__category">
+                  {deck.category || "Custom"}
+                </span>
               </div>
               <div className="deck-card__title">{deck.name}</div>
               <div className="deck-card__desc">{deck.description}</div>
@@ -255,7 +271,7 @@ const DeckLibrary = ({
           );
         })}
         {filteredDecks.length === 0 && (
-          <p style={{ gridColumn: "1 / -1", opacity: 0.6 }}>
+          <p className="deck-grid__empty">
             No decks match "{keyword}".
           </p>
         )}
