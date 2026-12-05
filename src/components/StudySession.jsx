@@ -157,7 +157,19 @@ const StudySession = ({ deck, savedCardStates, onUpdateStates, onExit }) => {
       .sort((a, b) => a.nextReview - b.nextReview)[0];
 
     return (
-      <div className="study">
+      <div className="study theme-white">
+        <header className="topbar">
+          <h1 className="topbar__logo">Flashcard Quiz</h1>
+          <span className="topbar__date">
+            {new Date().toLocaleDateString("en-US", {
+              weekday: "long",
+              month: "long",
+              day: "numeric",
+              year: "numeric",
+            })}
+          </span>
+        </header>
+
         <div className="study__top">
           <button className="back-btn" onClick={onExit}>
             ← back to library
@@ -165,56 +177,37 @@ const StudySession = ({ deck, savedCardStates, onUpdateStates, onExit }) => {
         </div>
 
         <div className="summary">
-          <div className="summary__eyebrow">Session complete</div>
           <h2 className="summary__title">Well done.</h2>
+          <p className="summary__sub">
+            {deck.name}
+            {upNext && ` · Next review in ${formatInterval(upNext.interval || 0)}`}
+          </p>
 
           <div className="summary__stats">
-            <div>
-              <div
-                className="summary__stat-num"
-                style={{ color: "var(--forest-deep)" }}
-              >
+            <div className="summary__stat">
+              <div className="summary__stat-num summary__stat-num--good">
                 {sessionStats.correct}
               </div>
               <div className="summary__stat-label">Correct</div>
             </div>
-            <div>
-              <div
-                className="summary__stat-num"
-                style={{ color: "var(--rust-deep)" }}
-              >
-                {sessionStats.wrong}
-              </div>
+            <div className="summary__stat">
+              <div className="summary__stat-num">{sessionStats.wrong}</div>
               <div className="summary__stat-label">Missed</div>
             </div>
-            <div>
+            <div className="summary__stat">
               <div className="summary__stat-num">{accuracy}%</div>
               <div className="summary__stat-label">Accuracy</div>
             </div>
           </div>
 
-          {upNext && (
-            <p
-              style={{
-                fontFamily: "var(--font-serif)",
-                fontStyle: "italic",
-                color: "var(--ink-soft)",
-                marginBottom: "1.5rem",
-                fontSize: "1rem",
-              }}
-            >
-              Next review in {formatInterval(upNext.interval || 0)}.
-            </p>
-          )}
-
           <div className="summary__actions">
             <button className="btn btn--primary" onClick={handleContinue}>
               Study again
             </button>
-            <button className="btn btn--secondary" onClick={handleRestart}>
+            <button className="btn" onClick={handleRestart}>
               Reset progress
             </button>
-            <button className="btn btn--secondary" onClick={onExit}>
+            <button className="btn" onClick={onExit}>
               Back to library
             </button>
           </div>
