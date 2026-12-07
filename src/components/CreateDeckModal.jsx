@@ -114,7 +114,7 @@ const CreateDeckModal = ({ onClose, onSave, editingDeck }) => {
   };
 
   return (
-    <div className="modal-backdrop" onClick={onClose}>
+    <div className="modal-backdrop theme-white" onClick={onClose}>
       <div
         className="modal"
         onClick={(e) => e.stopPropagation()}
@@ -132,10 +132,10 @@ const CreateDeckModal = ({ onClose, onSave, editingDeck }) => {
         <div className="modal__body">
           <form onSubmit={handleSubmit}>
             {!editingDeck && (
-              <div className="field" style={{ display: 'flex', gap: '0.5rem' }}>
+              <div className="segmented">
                 <button
                   type="button"
-                  className={`btn ${mode === 'manual' ? 'btn--primary' : 'btn--secondary'}`}
+                  className={`segmented__item ${mode === 'manual' ? 'active' : ''}`}
                   onClick={() => setMode('manual')}
                 >
                   Manual
@@ -143,7 +143,7 @@ const CreateDeckModal = ({ onClose, onSave, editingDeck }) => {
 
                 <button
                   type="button"
-                  className={`btn ${mode === 'online' ? 'btn--primary' : 'btn--secondary'}`}
+                  className={`segmented__item ${mode === 'online' ? 'active' : ''}`}
                   onClick={() => setMode('online')}
                 >
                   Random
@@ -184,24 +184,13 @@ const CreateDeckModal = ({ onClose, onSave, editingDeck }) => {
 
             <div className="field">
               <label className="field__label">Choose an icon</label>
-              <div
-                style={{ display: "flex", gap: "0.35rem", flexWrap: "wrap" }}
-              >
+              <div className="icon-picker">
                 {ICONS.map((i) => (
                   <button
                     key={i}
                     type="button"
                     onClick={() => setIcon(i)}
-                    style={{
-                      width: 40,
-                      height: 40,
-                      fontSize: "1.2rem",
-                      border: `1.5px solid ${icon === i ? "var(--ink)" : "var(--border-strong)"}`,
-                      borderRadius: 4,
-                      background:
-                        icon === i ? "var(--card-front)" : "transparent",
-                      transition: "all 0.15s ease",
-                    }}
+                    className={`icon-picker__item ${icon === i ? "active" : ""}`}
                     aria-label={`Icon ${i}`}
                     aria-pressed={icon === i}
                   >
@@ -274,18 +263,7 @@ const CreateDeckModal = ({ onClose, onSave, editingDeck }) => {
               </>
             )}
 
-            {error && (
-              <div
-                style={{
-                  color: "var(--rust-deep)",
-                  fontFamily: "var(--font-serif)",
-                  fontStyle: "italic",
-                  marginBottom: "1rem",
-                }}
-              >
-                {error}
-              </div>
-            )}
+            {error && <p className="field__error">{error}</p>}
 
             <div className="modal__actions">
               <button
