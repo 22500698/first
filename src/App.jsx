@@ -85,24 +85,12 @@ const App = () => {
 
   return (
     <div className="app">
-      {!activeDeck ? (
-        <div className="theme-white">
-          <header className="topbar">
-            <h1 className="topbar__logo">Flashcard Quiz</h1>
-            <span className="topbar__date">{today}</span>
-          </header>
-        </div>
-      ) : (
-        <header className="masthead">
-          <h1 className="masthead__title">
-            <span>Flash</span>card <em>Quiz</em>
-          </h1>
-          <div className="masthead__meta">
-            <span>Vol. 1 · Issue 01</span>
-            <span className="masthead__meta-date">{today}</span>
-          </div>
+      <div className="theme-white">
+        <header className="topbar">
+          <h1 className="topbar__logo">Flashcard Quiz</h1>
+          <span className="topbar__date">{today}</span>
         </header>
-      )}
+      </div>
 
       {!activeDeck && (
         <div className="theme-white">

@@ -158,18 +158,6 @@ const StudySession = ({ deck, savedCardStates, onUpdateStates, onExit }) => {
 
     return (
       <div className="study theme-white">
-        <header className="topbar">
-          <h1 className="topbar__logo">Flashcard Quiz</h1>
-          <span className="topbar__date">
-            {new Date().toLocaleDateString("en-US", {
-              weekday: "long",
-              month: "long",
-              day: "numeric",
-              year: "numeric",
-            })}
-          </span>
-        </header>
-
         <div className="study__top">
           <button className="back-btn" onClick={onExit}>
             ← back to library
@@ -223,7 +211,7 @@ const StudySession = ({ deck, savedCardStates, onUpdateStates, onExit }) => {
     sessionStats.total > 0 ? (sessionStats.seen / sessionStats.total) * 100 : 0;
 
   return (
-    <div className="study">
+    <div className="study theme-white">
       <div className="study__top">
         <button className="back-btn" onClick={onExit}>
           ← back to library
