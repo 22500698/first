@@ -260,6 +260,10 @@ body:has(.theme-white) {
   .theme-white .search {
     width: 100%;
   }
+
+  .theme-white .library-header__tools .link {
+    display: none;
+  }
 }
 
 .theme-white .deck-grid {
