@@ -1,43 +1,55 @@
 import React from 'react';
 
-/**
- * The flipping flashcard.
- * Clicking (or pressing space) flips it.
- */
-const Flashcard = ({ card, isFlipped, onFlip, index, total }) => {
+const Flashcard = ({ card, isFlipped, index, total, children, answer }) => {
   return (
-    <div
-      className={`flashcard ${isFlipped ? 'is-flipped' : ''}`}
-      onClick={onFlip}
-      role="button"
-      tabIndex={0}
-      aria-label={isFlipped ? `Answer: ${card.back}` : `Question: ${card.front}. Click to reveal answer.`}
-      onKeyDown={(e) => {
-        if (e.key === ' ' || e.key === 'Enter') {
-          e.preventDefault();
-          onFlip();
-        }
-      }}
-    >
+    <div className={`flashcard ${isFlipped ? 'is-flipped' : ''}`}>
+
       {/* FRONT */}
-      <div className="flashcard__face flashcard__face--front">
-        <span className="flashcard__corner flashcard__corner--tl">Question</span>
+      <div
+        className="flashcard__face flashcard__face--front"
+        aria-hidden={isFlipped}
+      >
+        <span className="flashcard__corner flashcard__corner--tl">
+          Question
+        </span>
+
         <span className="flashcard__corner flashcard__corner--tr">
           {index + 1} / {total}
         </span>
+
         <div className="flashcard__content">{card.front}</div>
-        <span className="flashcard__corner flashcard__corner--br">↻ tap to flip</span>
+
+        {!isFlipped && children}
+
+        <span className="flashcard__corner flashcard__corner--br">
+          press enter to submit
+        </span>
       </div>
 
       {/* BACK */}
-      <div className="flashcard__face flashcard__face--back">
-        <span className="flashcard__corner flashcard__corner--tl">Answer</span>
+      <div
+        className="flashcard__face flashcard__face--back"
+        aria-hidden={!isFlipped}
+      >
+        <span className="flashcard__corner flashcard__corner--tl">
+          Answer
+        </span>
+
         <span className="flashcard__corner flashcard__corner--tr">
           {index + 1} / {total}
         </span>
+
         <div className="flashcard__content">{card.back}</div>
-        <span className="flashcard__corner flashcard__corner--br">grade yourself ↓</span>
+
+        <div className="flashcard__user-answer">
+          Your answer: {answer || "(No answer)"}
+        </div>
+
+        <span className="flashcard__corner flashcard__corner--br">
+          grade yourself ↓
+        </span>
       </div>
+
     </div>
   );
 };
