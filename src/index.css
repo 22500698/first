@@ -397,6 +397,7 @@ button {
 }
 
 .mastery-bar__fill {
+  display: block;
   height: 100%;
   background: var(--forest);
   border-radius: 2px;
@@ -593,10 +594,11 @@ button {
 
 .flashcard {
   width: 100%;
+  min-height: 340px;
   max-width: 560px;
   aspect-ratio: 5 / 3;
   position: relative;
-  cursor: pointer;
+  cursor: default;
   transform-style: preserve-3d;
   transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
 }
@@ -703,10 +705,47 @@ button {
   opacity: 0.8;
 }
 
+.flashcard__answer-form {
+  position: absolute;
+  bottom: 2.5rem;
+  width: 70%;
+  max-width: 360px;
+  margin: 0;
+}
+
+.flashcard__answer-form .field__input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border-strong);
+  border-radius: 0;
+  text-align: center;
+}
+
+.flashcard__answer-form .field__input:focus {
+  box-shadow: none;
+  border-bottom-color: var(--ink);
+}
+
+.grade-btn--check {
+  grid-column: 1 / -1;
+}
+
+.flashcard__user-answer {
+  position: absolute;
+  bottom: 3rem;
+  max-width: 80%;
+  font-size: 1rem;
+  font-family: var(--font-display);
+  color: var(--ink-faint);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 /* Grade controls */
 .grade-controls {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 0.75rem;
   width: 100%;
   max-width: 560px;
@@ -716,7 +755,7 @@ button {
 
 @media (max-width: 560px) {
   .grade-controls {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
@@ -740,7 +779,11 @@ button {
   border: 1.5px solid var(--border-strong);
   background: var(--card-front);
   color: var(--ink);
-  transition: all 0.15s ease;
+  transition: background 0.15s ease,
+      color 0.15s ease,
+      border-color 0.15s ease,
+      transform 0.15s ease,
+      box-shadow 0.15s ease;
   display: flex;
   flex-direction: column;
   align-items: center;
