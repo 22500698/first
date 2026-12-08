@@ -270,7 +270,6 @@ const StudySession = ({
         </Flashcard>
 
         <div style={{
-          visibility: isFlipped ? "visible" : "hidden",
           width: "100%",
           maxWidth: 560
         }}>
