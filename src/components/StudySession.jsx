@@ -41,6 +41,7 @@ const StudySession = ({
   const [reviewCount, setReviewCount] = useState(0);
   const [answer, setAnswer] = useState("");
   const [isFlipped, setIsFlipped] = useState(false);
+  const [revealed, setRevealed] = useState(null);
 
   const total = cards.length * 3;
   const currentCard = cards.find((c) => c.id === currentId);
@@ -95,6 +96,11 @@ const StudySession = ({
     if (input !== "" && input === correct) {
       handleGrade(QUALITY.EASY);
     } else {
+      setRevealed({
+        back: currentCard.back,
+        answer,
+        index: reviewCount,
+      });
       setIsFlipped(true);
     }
   };
@@ -102,7 +108,12 @@ const StudySession = ({
   // Keyboard shortcuts for grading
   useEffect(() => {
     const handler = (e) => {
-      if (!isFlipped || isComplete || e.repeat) return;
+      if (!isFlipped || isComplete) return;
+      if (!["1", "2", "3"].includes(e.key)) return;
+
+      e.preventDefault();
+
+      if (e.repeat) return;
 
       if (e.key === "1") handleGrade(QUALITY.WRONG);
       else if (e.key === "2") handleGrade(QUALITY.HARD);
@@ -121,6 +132,7 @@ const StudySession = ({
     setReviewCount(0);
     setAnswer("");
     setIsFlipped(false);
+    setRevealed(null);
   };
 
   const handleContinue = () => {
@@ -236,14 +248,14 @@ const StudySession = ({
 
       <div className="card-stage">
         <Flashcard
-          key={reviewCount}
           card={currentCard}
           isFlipped={isFlipped}
           index={reviewCount}
           total={total}
-          answer={answer}
+          revealed={revealed}
         >
           <form
+            key={reviewCount}
             id="answer-form"
             className="flashcard__answer-form"
             onSubmit={handleSubmitAnswer}

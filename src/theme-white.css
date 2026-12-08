@@ -930,3 +930,7 @@ body:has(.theme-white) {
   font-size: 0.9375rem;
   color: var(--text-3);
 }
+
+.theme-white .flashcard__face--front .flashcard__content {
+  animation: fadeIn 0.35s ease;
+}

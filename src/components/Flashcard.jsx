@@ -1,6 +1,6 @@
 import React from 'react';
 
-const Flashcard = ({ card, isFlipped, index, total, children, answer }) => {
+const Flashcard = ({ card, isFlipped, index, total, children, revealed }) => {
   return (
     <div className={`flashcard ${isFlipped ? 'is-flipped' : ''}`}>
 
@@ -17,7 +17,9 @@ const Flashcard = ({ card, isFlipped, index, total, children, answer }) => {
           {index + 1} / {total}
         </span>
 
-        <div className="flashcard__content">{card.front}</div>
+        <div key={index} className="flashcard__content">
+          {card.front}
+        </div>
 
         {!isFlipped && children}
 
@@ -36,13 +38,15 @@ const Flashcard = ({ card, isFlipped, index, total, children, answer }) => {
         </span>
 
         <span className="flashcard__corner flashcard__corner--tr">
-          {index + 1} / {total}
+          {(revealed?.index ?? index) + 1} / {total}
         </span>
 
-        <div className="flashcard__content">{card.back}</div>
+        <div className="flashcard__content">
+          {revealed?.back ?? card.back}
+        </div>
 
         <div className="flashcard__user-answer">
-          Your answer: {answer || "(No answer)"}
+          Your answer: {revealed?.answer || "(No answer)"}
         </div>
 
         <span className="flashcard__corner flashcard__corner--br">
