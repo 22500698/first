@@ -139,7 +139,7 @@ const StudySession = ({
   // SUMMARY VIEW
   if (isComplete) {
     return (
-      <div className="study">
+      <div className="study theme-white">
         <div className="study__top">
           <button className="back-btn" onClick={onExit}>
             ← back to library
@@ -147,13 +147,14 @@ const StudySession = ({
         </div>
 
         <div className="summary">
-          <div className="summary__eyebrow">
-            Session complete
-          </div>
           <h2 className="summary__title">Well done.</h2>
 
+          <p className="summary__sub">
+            {deck.name}
+          </p>
+
           <div className="summary__stats">
-            <div>
+            <div className="summary__stat">
               <div className="summary__stat-num">
                 {seenIds.length}
               </div>
@@ -162,7 +163,7 @@ const StudySession = ({
               </div>
             </div>
 
-            <div>
+            <div className="summary__stat">
               <div className="summary__stat-num">
                 {reviewCount}
               </div>
@@ -171,8 +172,8 @@ const StudySession = ({
               </div>
             </div>
 
-            <div>
-              <div className="summary__stat-num">
+            <div className="summary__stat">
+              <div className="summary__stat-num summary__stat-num--good">
                 {mastery}%
               </div>
               <div className="summary__stat-label">
@@ -182,24 +183,15 @@ const StudySession = ({
           </div>
 
           <div className="summary__actions">
-            <button
-              className="btn btn--primary"
-              onClick={handleContinue}
-            >
+            <button className="btn btn--primary" onClick={handleContinue}>
               Study again
             </button>
 
-            <button
-              className="btn btn--secondary"
-              onClick={handleRestart}
-            >
+            <button className="btn" onClick={handleRestart}>
               Reset progress
             </button>
 
-            <button
-              className="btn btn--secondary"
-              onClick={onExit}
-            >
+            <button className="btn" onClick={onExit}>
               Back to library
             </button>
           </div>
@@ -212,7 +204,7 @@ const StudySession = ({
   const progressPercent = (reviewCount / total) * 100;
 
   return (
-    <div className="study">
+    <div className="study theme-white">
       <div className="study__top">
         <button className="back-btn" onClick={onExit}>
           ← back to library

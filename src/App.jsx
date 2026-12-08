@@ -85,18 +85,15 @@ const App = () => {
 
   return (
     <div className="app">
-      <header className="masthead">
-        <h1 className="masthead__title">
-          <span>Flash</span>card <em>Quiz</em>
-        </h1>
-        <div className="masthead__meta">
-          <span>Vol. 1 · Issue 01</span>
-          <span className="masthead__meta-date">{today}</span>
-        </div>
-      </header>
+      <div className="theme-white">
+        <header className="topbar">
+          <h1 className="topbar__logo">Flashcard Quiz</h1>
+          <span className="topbar__date">{today}</span>
+        </header>
+      </div>
 
       {!activeDeck && (
-        <>
+        <div className="theme-white">
           <DeckLibrary
             decks={allDecks}
             cardStates={cardStates}
@@ -107,23 +104,12 @@ const App = () => {
             onAddDeck={handleCreateDeck}
           />
 
-          <div className="ornament">· · · ✦ · · ·</div>
-
-          <footer
-            style={{
-              textAlign: "center",
-              color: "var(--ink-faint)",
-              fontFamily: "var(--font-serif)",
-              fontStyle: "italic",
-              fontSize: "0.95rem",
-              marginTop: "1rem",
-            }}
-          >
+          <footer className="site-footer">
             Built with spaced repetition · Progress saves locally ·{" "}
             {allDecks.length} decks,{" "}
             {allDecks.reduce((sum, d) => sum + d.cards.length, 0)} cards
           </footer>
-        </>
+        </div>
       )}
 
       {activeDeck && (
