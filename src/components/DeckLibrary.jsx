@@ -183,9 +183,7 @@ const DeckLibrary = ({
 
         {filteredDecks.map((deck) => {
           const states = cardStates[deck.id] || [];
-          const mastery = computeMastery(
-            states.length ? states : deck.cards.map(() => ({ repetitions: 0 })),
-          );
+          const mastery = computeMastery(states);
 
           return (
             <button

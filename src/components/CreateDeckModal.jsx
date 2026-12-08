@@ -43,11 +43,6 @@ const CreateDeckModal = ({ onClose, onSave, editingDeck }) => {
       return;
     }
 
-    // Parse the cards — one per line, "front | back"
-    const lines = rawCards
-      .split("\n")
-      .map((l) => l.trim())
-      .filter(Boolean);
     let cards = [];
 
     if (mode === "online") {
